@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import JobCard from "../JobCatd";
 import SearchBar from "../SearchBar";
-// import SearchBar from './components/SearchBar'
-
-
 
 function JobList() {
   const [jobs, setJobs] = useState([]);
@@ -26,7 +23,6 @@ function JobList() {
         setJobs(data.jobs);
         setFilteredJobs(data.jobs);
 
-        // unique values nikalna
         setCategories([...new Set(data.jobs.map(job => job.category))]);
         setJobTypes([...new Set(data.jobs.map(job => job.job_type))]);
         setLocations([...new Set(data.jobs.map(job => job.candidate_required_location))]);
@@ -63,10 +59,19 @@ function JobList() {
         locations={locations}
         onSearch={handleSearch}
       />
+<div className="px-4 sm:px-6 lg:px-16 pb-10 flex flex-col gap-4">
 
-      {filteredJobs.map(job => (
-        <JobCard key={job.id} job={job} />
-      ))}
+  {filteredJobs.length === 0 ? (
+    <p className="text-center text-red-600 text-xl font-semibold mt-10">
+      Job not available
+    </p>
+  ) : (
+    filteredJobs.map(job => (
+      <JobCard key={job.id} job={job} />
+    ))
+  )}
+
+</div>
     </>
   );
 }

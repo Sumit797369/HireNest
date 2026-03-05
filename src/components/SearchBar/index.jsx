@@ -3,11 +3,11 @@ import React from 'react'
 function SearchBar({ filters, setFilters, categories, jobTypes, locations, onSearch }) {
 
   return (
-    <div className="flex gap-4 my-10 justify-center px-10 flex-wrap">
+    <div className="flex gap-3 sm:gap-4 my-10 justify-center px-4 sm:px-6 lg:px-10 flex-wrap">
 
       {/* Job Role */}
       <select
-        className="w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
+        className="w-full sm:w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
         value={filters?.role || ""}
         onChange={(e) => setFilters({ ...filters, role: e.target.value })}
       >
@@ -19,7 +19,7 @@ function SearchBar({ filters, setFilters, categories, jobTypes, locations, onSea
 
       {/* Job Type */}
       <select
-        className="w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
+        className="w-full sm:w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
         value={filters?.type}
         onChange={(e) => setFilters({ ...filters, type: e.target.value })}
       >
@@ -31,7 +31,7 @@ function SearchBar({ filters, setFilters, categories, jobTypes, locations, onSea
 
       {/* Location */}
       <select
-        className="w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
+        className="w-full sm:w-64 py-3 pl-4 bg-[#F2F3F5] font-semibold border border-black rounded-md"
         value={filters?.location}
         onChange={(e) => setFilters({ ...filters, location: e.target.value })}
       >
@@ -43,7 +43,7 @@ function SearchBar({ filters, setFilters, categories, jobTypes, locations, onSea
 
       <button
         onClick={onSearch}
-        className="w-40 py-3 bg-[#060606] hover:bg-[#060606d1] font-bold text-white rounded-md"
+        className="w-full sm:w-40 py-3 bg-[#060606] hover:bg-[#060606d1] font-bold text-white rounded-md"
       >
         Search
       </button>
